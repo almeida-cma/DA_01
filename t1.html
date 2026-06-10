@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia de Estudo - Introdução ao Java</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0d2b1a;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Abas */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: #1a3a5c;
+            color: #ffffff;
+            border: none;
+            padding: 12px 28px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tab-btn:hover {
+            background: #2a5a8c;
+        }
+
+        .tab-btn.active {
+            background: #e67e22;
+            color: #ffffff;
+        }
+
+        /* Conteúdo das abas */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Card principal */
+        .card {
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .card-header {
+            background: #1a3a5c;
+            color: #ffffff;
+            padding: 25px 30px;
+        }
+
+        .card-header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .card-header p {
+            color: #d4e6f1;
+            font-size: 16px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #e67e22;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        .card-body {
+            padding: 30px;
+        }
+
+        /* Estilo do conteúdo */
+        h2 {
+            color: #1a3a5c;
+            margin: 25px 0 15px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e67e22;
+        }
+
+        h2:first-of-type {
+            margin-top: 0;
+        }
+
+        h3 {
+            color: #2c5a3e;
+            margin: 20px 0 10px 0;
+        }
+
+        p {
+            color: #2c3e50;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        ul, ol {
+            margin: 10px 0 15px 25px;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+
+        li {
+            margin: 5px 0;
+        }
+
+        strong {
+            color: #1a5c2e;
+        }
+
+        /* Caixa de destaque */
+        .highlight-box {
+            background: #eaf4e8;
+            border-left: 4px solid #2e7d32;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .highlight-box h4 {
+            color: #1a5c2e;
+            margin-bottom: 8px;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #1565c0;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .info-box h4 {
+            color: #0d3c6e;
+            margin-bottom: 8px;
+        }
+
+        /* Tabelas */
+        .concept-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .concept-table th, .concept-table td {
+            border: 1px solid #d0d0d0;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .concept-table th {
+            background: #1a3a5c;
+            color: #ffffff;
+        }
+
+        .concept-table td {
+            background: #ffffff;
+            color: #2c3e50;
+        }
+
+        /* Estilos da avaliação */
+        .quiz-question {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .quiz-question p {
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .quiz-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 8px;
+            background: #ffffff;
+            transition: background 0.2s;
+        }
+
+        .quiz-option:hover {
+            background: #e8f0fe;
+        }
+
+        .quiz-option input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .quiz-option label {
+            cursor: pointer;
+            color: #2c3e50;
+        }
+
+        .quiz-submit {
+            background: #2e7d32;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 20px 0;
+            transition: background 0.3s;
+        }
+
+        .quiz-submit:hover {
+            background: #1b5e20;
+        }
+
+        .quiz-result {
+            background: #e3f2fd;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .quiz-result h3 {
+            margin-bottom: 10px;
+        }
+
+        .quiz-result .score {
+            font-size: 36px;
+            font-weight: bold;
+            color: #1a3a5c;
+        }
+
+        .gabarito {
+            margin-top: 20px;
+            background: #eaf4e8;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .gabarito h4 {
+            color: #1a5c2e;
+            margin-bottom: 10px;
+        }
+
+        .gabarito-item {
+            padding: 5px 0;
+            border-bottom: 1px solid #c8e6c9;
+        }
+
+        .gabarito-item strong {
+            display: inline-block;
+            width: 30px;
+        }
+
+        .correct {
+            color: #2e7d32;
+            font-weight: bold;
+        }
+
+        .incorrect {
+            color: #c62828;
+            font-weight: bold;
+        }
+
+        hr {
+            margin: 20px 0;
+            border: none;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #a8d5a8;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Abas -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="study">📚 Guia de Estudo</button>
+            <button class="tab-btn" data-tab="quiz">✍️ Avaliação</button>
+        </div>
+
+        <!-- Aba 1: Guia de Estudo -->
+        <div id="study" class="tab-content active">
+            <div class="card">
+                <div class="card-header">
+                    <h1>📖 Guia de Estudo: Introdução e História do Java</h1>
+                    <p>Fundamentos, filosofia e características técnicas da linguagem Java</p>
+                    <span class="badge">🎯 Material completo para estudo</span>
+                </div>
+                <div class="card-body">
+                    <!-- 1. Introdução e História -->
+                    <h2>1. Introdução e História do Java</h2>
+                    <h3>📌 Origens do Java</h3>
+                    <ul>
+                        <li><strong>Projeto "Oak":</strong> O Java foi criado por <strong>James Gosling</strong> em 1991 dentro do projeto chamado Oak. O objetivo inicial era criar uma linguagem com sintaxe semelhante à do C, mas mais simples e com maior uniformidade.</li>
+                        <li><strong>Primeira versão (Java 1.0):</strong> Lançado em 1995, introduziu a promessa de <strong>"Escreva uma vez, execute em qualquer lugar"</strong> (Write Once, Run Anywhere - WORA).</li>
+                        <li><strong>Aquisição pela Oracle (2010):</strong> A Sun Microsystems foi adquirida pela Oracle por US$ 7,4 bilhões, consolidando o domínio da Oracle sobre o desenvolvimento da linguagem.</li>
+                    </ul>
+
+                    <!-- 2. Filosofia -->
+                    <h2>2. Filosofia e Objetivos do Java</h2>
+                    <p>A filosofia do Java foi pautada em <strong>cinco objetivos principais</strong>:</p>
+                    <table class="concept-table">
+                        <tr><th>Objetivo</th><th>Descrição</th></tr>
+                        <tr><td>🔷 POO</td><td>Orientação a Objetos: combina dados e operações em objetos</td></tr>
+                        <tr><td>🌍 Independência</td><td>Execução em qualquer sistema operacional (portabilidade)</td></tr>
+                        <tr><td>🌐 Redes</td><td>Suporte nativo para sistemas distribuídos</td></tr>
+                        <tr><td>🔒 Segurança</td><td>Execução segura de código remoto</td></tr>
+                        <tr><td>📖 Facilidade</td><td>Sintaxe simplificada, fácil de aprender</td></tr>
+                    </table>
+
+                    <!-- 3. Características Técnicas -->
+                    <h2>3. Características Técnicas do Java</h2>
+                    
+                    <div class="highlight-box">
+                        <h4>🎯 Programação Orientada a Objetos</h4>
+                        <p><strong>Objetos e Classes:</strong> Tudo é representado por objetos (exceto tipos primitivos). Cada aplicação é composta por classes e suas instâncias. <strong>Reusabilidade e Modulação:</strong> Objetos genéricos podem ser reutilizados em diferentes projetos.</p>
+                    </div>
+
+                    <div class="info-box">
+                        <h4>⚙️ Independência de Plataforma</h4>
+                        <p><strong>JVM (Java Virtual Machine):</strong> O código é compilado para <strong>bytecode</strong>, executado em qualquer sistema com JVM. <strong>Compilação JIT (Just-In-Time):</strong> Converte bytecode em código nativo durante a execução, melhorando o desempenho.</p>
+                    </div>
+
+                    <div class="highlight-box">
+                        <h4>🗑️ Coleta de Lixo (Garbage Collector)</h4>
+                        <p>Mecanismo automático de liberação de memória. O programador não precisa liberar memória manualmente, evitando vazamentos. O Garbage Collector monitora objetos não utilizados e libera a memória automaticamente.</p>
+                    </div>
+
+                    <div class="info-box">
+                        <h4>✏️ Sintaxe e Estrutura</h4>
+                        <p><strong>Semelhança com C/C++:</strong> Sintaxe inspirada no C++, mas totalmente orientada a objetos. Toda estrutura de código está dentro de uma classe. <strong>Tipos primitivos:</strong> int, float, char, boolean, etc.</p>
+                    </div>
+
+                    <!-- 4. Importância -->
+                    <h2>4. Importância e Relevância do Java</h2>
+                    <ul>
+                        <li><strong>Evolução constante:</strong> Atualizações regulares pela Oracle e comunidade</li>
+                        <li><strong>Plataforma independente:</strong> WORA - escreva uma vez, execute em qualquer lugar</li>
+                        <li><strong>Paradigmas de programação:</strong> Suporte a POO e paradigma funcional</li>
+                        <li><strong>APIs robustas:</strong> Banco de dados, rede, XML, segurança, etc.</li>
+                    </ul>
+
+                    <!-- 5. Perspectivas -->
+                    <h2>5. Perspectivas de Longo Prazo do Java</h2>
+                    <ul>
+                        <li><strong>Amadurecimento e Estabilidade:</strong> Linguagem madura, confiável e com melhorias contínuas</li>
+                        <li><strong>Desenvolvimento Web e Empresarial:</strong> Spring Framework, Java EE, sistemas escaláveis</li>
+                    </ul>
+
+                    <!-- 6. Conclusão -->
+                    <h2>6. Conclusão</h2>
+                    <p>Java foi projetado para ser <strong>portátil, seguro e orientado a objetos</strong>. Sua filosofia "escreva uma vez, execute em qualquer lugar" consolidou sua posição de destaque. O conhecimento de Java é uma habilidade valiosa para projetos de grande escala e sistemas distribuídos.</p>
+
+                    <hr>
+
+                    <p style="text-align: center; font-size: 14px; color: #666;">📘 Material baseado no conteúdo didático - Introdução ao Java</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Aba 2: Avaliação -->
+        <div id="quiz" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h1>✍️ Avaliação: Introdução ao Java</h1>
+                    <p>Responda as 10 questões abaixo para testar seu conhecimento</p>
+                    <span class="badge">📝 10 questões | Correção automática</span>
+                </div>
+                <div class="card-body">
+                    <form id="quizForm">
+                        <!-- Questão 1 -->
+                        <div class="quiz-question" data-correct="b">
+                            <p>1. Quem criou o Java e em que ano foi iniciado o projeto?</p>
+                            <div class="quiz-options">
+                                <label class="quiz-option"><input type="radio" name="q1" value="a"> a) Dennis Ritchie - 1972</label>
+                                <label class="quiz-option"><input type="radio" name="q1" value="b"> b) James Gosling - 1991</label>
+                                <label class="quiz-option"><input type="radio" name="q1" value="c"> c) Guido van Rossum - 1989</label>
+                                <label class="quiz-option"><input type="radio" name="q1" value="d"> d) Bjarne Stroustrup - 1983</label>
+                            </div>
+                        </div>
+
+                        <!-- Questão 2 -->
+                        <div class="quiz-question" data-correct="b">
+                            <p>2. Qual empresa adquiriu a Sun Microsystems em 2010?</p>
+                            <div class="quiz-options">
+                                <label class="quiz-option"><input type="radio" name="q2" value="a"> a) Microsoft</label>
+                                <label class="quiz-option"><input type="radio" name="q2" value="b"> b) Oracle</label>
+                                <label class="quiz-option"><input type="radio" name="q2" value="c"> c) Google</label>
+                                <label class="quiz-option"><input type="radio" name="q2" value="d"> d) IBM</label>
+                            </div>
+                        </div>
+
+                        <!-- Questão 3 -->
+                        <div class="quiz-question" data-correct="c">
+                            <p>3. O que significa a promessa "Write Once, Run Anywhere" (WORA) do Java?</p>
+                            <div class="quiz-options">
+                                <label class="quiz-option"><input type="radio" name="q3" value="a"> a) O código Java só roda em um sistema específico</label>
+                                <label class="quiz-option"><input type="radio" name="q3" value="b"> b) O código Java precisa ser reescrito para cada sistema</label>
+                                <label class="quiz-option"><input type="radio" name="q3" value="c"> c) O código compilado roda em qualquer plataforma com JVM</label>
+                                <label class="quiz-option"><input type="radio" name="q3" value="d"> d) O Java só funciona em computadores da Sun</label>
+                            </div>
+                        </div>
+
+                        <!-- Questão 4 -->
+                        <div class="quiz-question" data-correct="a">
+                            <p>4. O que é a JVM (Java Virtual Machine)?</p>
+                            <div class="quiz-options">
+                                <label class="quiz-option"><input type="radio" name="q4" value="a"> a) Máquina virtual que interpreta o bytecode Java</label>
+                                <label class="quiz-option"><input type="radio" name="q4" value="b"> b) Um editor de código Java</label>
+                                <label class="quiz-option"><input type="radio" name="q4" value="c"> c) Um compilador de Java para C++</label>
+                                <label class="quiz-option"><input type="radio" name="q4" value="d"> d) Um banco de dados da Oracle</label>
+                            </div>
+                        </div>
+
+                        <!-- Questão 5 -->
+                        <div class="quiz-question" data-correct="c">
+                            <p>5. O que faz o Garbage Collector (Coletor de Lixo) do Java?</p>
+                            <div class="quiz-options">
+                                <label class="quiz-option"><input type="radio" name="q5" value="a"> a) Coleta arquivos temporários do disco</label>
+                                <label class="quiz-option"><input type="radio" name="q5" value="b"> b) Remove comentários do código fonte</label>
+                                <label class="quiz-option"><input type="radio" name="q5" value="c"> c) Libera memória automaticamente de objetos não utilizados</label>
+                                <label class="quiz-option"><input type="radio" name="q5" value="d"> d) Compila o código Java mais rápido</label>
+                            </div>
+                        </div>
+
+                        <!-- Questão 6 -->
+                        <div class="quiz-question" data-correct="d">
+                            <p>6. Qual NÃO é um dos pilares da Programação Orientada a Objetos?</p>
+                            <div class="quiz-options">
+                                <label class="quiz-option"><input type="radio" name="q6" value="a"> a) Herança</label>
+                                <label class="quiz-option"><input type="radio" name="q6" value="b"> b) Polimorfismo</label>
+                                <label class="quiz-option"><input type="radio" name="q6" value="c"> c) Encapsulamento</label>
+                                <label class="quiz-option"><input type="radio" name="q6" value="d"> d) Compilação Just-In-Time</label>
+                            </div>
+                        </div>
+
+                        <!-- Questão 7 -->
+                        <div class="quiz-question" data-correct="b">
+                            <p>7. O que é bytecode em Java?</p>
+                            <div class="quiz-options">
+                                <label class="quiz-option"><input type="radio" name="q7" value="a"> a) Código fonte escrito pelo programador</label>
+                                <label class="quiz-option"><input type="radio" name="q7" value="b"> b) Código intermediário gerado pelo compilador Java</label>
+                                <label class="quiz-option"><input type="radio" name="q7" value="c"> c) Código de máquina nativo do processador</label>
+                                <label class="quiz-option"><input type="radio" name="q7" value="d"> d) Um tipo de variável em Java</label>
+                            </div>
+                        </div>
+
+                        <!-- Questão 8 -->
+                        <div class="quiz-question" data-correct="a">
+                            <p>8. Qual framework Java é amplamente utilizado para desenvolvimento web e sistemas empresariais?</p>
+                            <div class="quiz-options">
+                                <label class="quiz-option"><input type="radio" name="q8" value="a"> a) Spring Framework</label>
+                                <label class="quiz-option"><input type="radio" name="q8" value="b"> b) Django</label>
+                                <label class="quiz-option"><input type="radio" name="q8" value="c"> c) Laravel</label>
+                                <label class="quiz-option"><input type="radio" name="q8" value="d"> d) React</label>
+                            </div>
+                        </div>
+
+                        <!-- Questão 9 -->
+                        <div class="quiz-question" data-correct="c">
+                            <p>9. Qual foi o nome original do projeto que deu origem ao Java?</p>
+                            <div class="quiz-options">
+                                <label class="quiz-option"><input type="radio" name="q9" value="a"> a) Green</label>
+                                <label class="quiz-option"><input type="radio" name="q9" value="b"> b) Coffee</label>
+                                <label class="quiz-option"><input type="radio" name="q9" value="c"> c) Oak</label>
+                                <label class="quiz-option"><input type="radio" name="q9" value="d"> d) James</label>
+                            </div>
+                        </div>
+
+                        <!-- Questão 10 -->
+                        <div class="quiz-question" data-correct="b">
+                            <p>10. O que é compilação JIT (Just-In-Time) no Java?</p>
+                            <div class="quiz-options">
+                                <label class="quiz-option"><input type="radio" name="q10" value="a"> a) Compila o código apenas uma vez na instalação</label>
+                                <label class="quiz-option"><input type="radio" name="q10" value="b"> b) Converte bytecode em código nativo durante a execução</label>
+                                <label class="quiz-option"><input type="radio" name="q10" value="c"> c) Compila o código fonte em tempo de desenvolvimento</label>
+                                <label class="quiz-option"><input type="radio" name="q10" value="d"> d) Não tem relação com desempenho</label>
+                            </div>
+                        </div>
+
+                        <button type="button" class="quiz-submit" id="submitQuiz">✅ Corrigir Avaliação</button>
+                    </form>
+
+                    <div id="quizResult" style="display: none;"></div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>📚 Material didático - Introdução ao Java | Desafio NetBeans</p>
+        </footer>
+    </div>
+
+    <script>
+        // Controle de abas
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tabId = btn.getAttribute('data-tab');
+                
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                
+                btn.classList.add('active');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Correção da avaliação
+        const submitBtn = document.getElementById('submitQuiz');
+        const quizResult = document.getElementById('quizResult');
+
+        // Gabarito oficial
+        const gabarito = {
+            q1: 'b',
+            q2: 'b',
+            q3: 'c',
+            q4: 'a',
+            q5: 'c',
+            q6: 'd',
+            q7: 'b',
+            q8: 'a',
+            q9: 'c',
+            q10: 'b'
+        };
+
+        const questoes = [
+            "Quem criou o Java e em que ano foi iniciado o projeto?",
+            "Qual empresa adquiriu a Sun Microsystems em 2010?",
+            "O que significa a promessa 'Write Once, Run Anywhere' (WORA) do Java?",
+            "O que é a JVM (Java Virtual Machine)?",
+            "O que faz o Garbage Collector (Coletor de Lixo) do Java?",
+            "Qual NÃO é um dos pilares da Programação Orientada a Objetos?",
+            "O que é bytecode em Java?",
+            "Qual framework Java é amplamente utilizado para desenvolvimento web e sistemas empresariais?",
+            "Qual foi o nome original do projeto que deu origem ao Java?",
+            "O que é compilação JIT (Just-In-Time) no Java?"
+        ];
+
+        const alternativasCorretas = {
+            q1: "b) James Gosling - 1991",
+            q2: "b) Oracle",
+            q3: "c) O código compilado roda em qualquer plataforma com JVM",
+            q4: "a) Máquina virtual que interpreta o bytecode Java",
+            q5: "c) Libera memória automaticamente de objetos não utilizados",
+            q6: "d) Compilação Just-In-Time",
+            q7: "b) Código intermediário gerado pelo compilador Java",
+            q8: "a) Spring Framework",
+            q9: "c) Oak",
+            q10: "b) Converte bytecode em código nativo durante a execução"
+        };
+
+        submitBtn.addEventListener('click', () => {
+            let acertos = 0;
+            const respostasUsuario = {};
+            const resultadoQuestoes = {};
+
+            // Coletar respostas
+            for (let i = 1; i <= 10; i++) {
+                const name = `q${i}`;
+                const selected = document.querySelector(`input[name="${name}"]:checked`);
+                if (selected) {
+                    respostasUsuario[name] = selected.value;
+                    resultadoQuestoes[name] = (selected.value === gabarito[name]);
+                    if (resultadoQuestoes[name]) acertos++;
+                } else {
+                    respostasUsuario[name] = null;
+                    resultadoQuestoes[name] = false;
+                }
+            }
+
+            // Exibir resultado
+            const percentual = (acertos / 10) * 100;
+            let mensagem = '';
+            
+            if (percentual >= 70) {
+                mensagem = '🎉 Parabéns! Você foi aprovado(a)!';
+            } else {
+                mensagem = '📚 Estude mais um pouco e tente novamente.';
+            }
+
+            let html = `
+                <div class="quiz-result">
+                    <h3>📊 Resultado da Avaliação</h3>
+                    <div class="score">${acertos} / 10</div>
+                    <p><strong>Percentual de acertos:</strong> ${percentual}%</p>
+                    <p>${mensagem}</p>
+                </div>
+                <div class="gabarito">
+                    <h4>📖 Gabarito com Justificativas:</h4>
+            `;
+
+            for (let i = 1; i <= 10; i++) {
+                const name = `q${i}`;
+                const userAnswer = respostasUsuario[name];
+                const isCorrect = resultadoQuestoes[name];
+                const correctText = alternativasCorretas[name];
+                
+                let statusIcon = isCorrect ? '✅' : '❌';
+                let statusClass = isCorrect ? 'correct' : 'incorrect';
+                
+                html += `
+                    <div class="gabarito-item">
+                        <strong>${i}.</strong> ${questoes[i-1]}<br>
+                        <span class="${statusClass}">${statusIcon} Resposta correta: ${correctText}</span>
+                    </div>
+                `;
+            }
+
+            html += `</div>`;
+            
+            quizResult.innerHTML = html;
+            quizResult.style.display = 'block';
+            
+            // Rolar até o resultado
+            quizResult.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+    </script>
+</body>
+</html>

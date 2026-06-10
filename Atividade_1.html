@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafio NetBeans - Programa de Boas-Vindas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0d2b1a;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Card principal */
+        .card {
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .card-header {
+            background: #1a3a5c;
+            color: #ffffff;
+            padding: 25px 30px;
+        }
+
+        .card-header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+            color: #ffffff;
+        }
+
+        .card-header p {
+            color: #d4e6f1;
+            font-size: 16px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #e67e22;
+            color: #ffffff;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        .card-body {
+            padding: 30px;
+            background: #ffffff;
+        }
+
+        /* Estilo dos passos */
+        .step {
+            margin-bottom: 30px;
+            border-left: 4px solid #1a3a5c;
+            padding-left: 20px;
+        }
+
+        .step-number {
+            display: inline-block;
+            background: #1a3a5c;
+            color: #ffffff;
+            width: 30px;
+            height: 30px;
+            text-align: center;
+            line-height: 30px;
+            border-radius: 50%;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .step-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #1a2a3a;
+        }
+
+        .step-content {
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+
+        .step-content ul, .step-content ol {
+            margin-left: 25px;
+            margin-top: 10px;
+        }
+
+        .step-content li {
+            margin: 8px 0;
+            color: #2c3e50;
+        }
+
+        .step-content p {
+            color: #2c3e50;
+        }
+
+        .step-content code {
+            background: #f0f0f0;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            color: #c7254e;
+            font-size: 13px;
+        }
+
+        /* Bloco de código */
+        .code-block {
+            background: #1e1e1e;
+            border-radius: 12px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .code-header {
+            background: #2d2d2d;
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #444;
+        }
+
+        .code-language {
+            color: #e0e0e0;
+            font-size: 12px;
+            font-family: monospace;
+        }
+
+        .copy-btn {
+            background: #007acc;
+            color: #ffffff;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: #005a99;
+        }
+
+        .copy-btn.copied {
+            background: #27ae60;
+        }
+
+        pre {
+            margin: 0;
+            padding: 20px;
+            overflow-x: auto;
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            background: #1e1e1e;
+        }
+
+        code {
+            color: #d4d4d4;
+            font-family: 'Fira Code', 'Consolas', monospace;
+        }
+
+        /* Highlight sintaxe - cores de alto contraste */
+        .code-keyword { color: #569cd6; font-weight: normal; }
+        .code-string { color: #ce9178; }
+        .code-comment { color: #6a9955; }
+        .code-class { color: #4ec9b0; }
+        .code-method { color: #dcdcaa; }
+
+        /* Checklist */
+        .checklist {
+            background: #eaf4e8;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 25px 0;
+            border: 1px solid #c8e6c9;
+        }
+
+        .checklist h3 {
+            color: #1a5c2e;
+            margin-bottom: 15px;
+        }
+
+        .checklist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 10px;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .checklist-item input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #2e7d32;
+        }
+
+        .checklist-item label {
+            cursor: pointer;
+            color: #1a3a2a;
+        }
+
+        /* Dicas */
+        .tips {
+            background: #fff8e1;
+            border-left: 4px solid #f57c00;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .tips h4 {
+            color: #e65100;
+            margin-bottom: 10px;
+        }
+
+        .tips-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .tips-table th, .tips-table td {
+            border: 1px solid #ffe0b2;
+            padding: 8px 12px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        .tips-table th {
+            background: #ffecb3;
+            color: #3e2723;
+        }
+
+        .tips-table td {
+            background: #fff8e1;
+            color: #3e2723;
+        }
+
+        .tips-table code {
+            background: #ffecb3;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: monospace;
+            color: #bf360c;
+        }
+
+        /* Comparação */
+        .comparison {
+            background: #e3f2fd;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 25px 0;
+            border: 1px solid #bbdef5;
+        }
+
+        .comparison h3 {
+            color: #0d3c6e;
+            margin-bottom: 15px;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .comparison-table th, .comparison-table td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #bbdef5;
+        }
+
+        .comparison-table th {
+            background: #bbdef5;
+            color: #0d2b4e;
+        }
+
+        .comparison-table td {
+            background: #e3f2fd;
+            color: #1a3a5c;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            color: #a8d5a8;
+            font-size: 14px;
+            margin-top: 30px;
+        }
+
+        hr {
+            margin: 25px 0;
+            border: none;
+            border-top: 1px solid #d0d0d0;
+        }
+
+        /* Links e textos adicionais */
+        .card-body strong {
+            color: #1a5c2e;
+        }
+
+        .card-body em {
+            color: #5a3e1a;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <h1>📋 Desafio: Programa de Cadastro Simples</h1>
+                <p>Crie um programa que solicite o nome do usuário e exiba uma mensagem personalizada de boas-vindas</p>
+                <span class="badge">🎯 Nível: Iniciante | ⭐⭐</span>
+            </div>
+            <div class="card-body">
+                <p style="margin-bottom: 20px; font-size: 16px; color: #2c3e50;">
+                    <strong>Objetivo do desafio:</strong> Criar um programa no NetBeans que 
+                    <strong>leia um nome digitado pelo usuário</strong> e depois 
+                    <strong>exiba uma mensagem personalizada</strong> de boas-vindas.
+                </p>
+
+                <!-- Passo 1 -->
+                <div class="step">
+                    <div class="step-title">
+                        <span class="step-number">1</span> Verificar a instalação do NetBeans e JDK
+                    </div>
+                    <div class="step-content">
+                        <p>Antes de começar, certifique-se de que:</p>
+                        <ul>
+                            <li>O <strong>JDK</strong> está instalado (versão 8 ou superior)</li>
+                            <li>O <strong>NetBeans</strong> está instalado e funcionando</li>
+                        </ul>
+                        <p>💡 <em>Dica:</em> Para verificar, abra o NetBeans e tente criar um projeto qualquer. Se funcionar, você está pronto!</p>
+                    </div>
+                </div>
+
+                <!-- Passo 2 -->
+                <div class="step">
+                    <div class="step-title">
+                        <span class="step-number">2</span> Criar um novo projeto
+                    </div>
+                    <div class="step-content">
+                        <ol>
+                            <li>Abra o NetBeans</li>
+                            <li>Vá até <strong>Arquivo → Novo Projeto</strong></li>
+                            <li>Selecione <strong>Java with Ant</strong> e depois <strong>Aplicativo Java</strong></li>
+                            <li>Clique em <strong>Avançar</strong></li>
+                            <li>No campo <strong>Nome do Projeto</strong>, digite: <code>DesafioBoasVindas</code></li>
+                            <li>No campo <strong>Pacote</strong>, digite: <code>desafio.boasvindas</code></li>
+                            <li><strong>Desmarque</strong> a opção "Criar classe principal" (vamos criar manualmente)</li>
+                            <li>Clique em <strong>Finalizar</strong></li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- Passo 3 -->
+                <div class="step">
+                    <div class="step-title">
+                        <span class="step-number">3</span> Criar a classe principal
+                    </div>
+                    <div class="step-content">
+                        <ol>
+                            <li>Clique com o botão direito no pacote <code>desafio.boasvindas</code> dentro de <strong>Source Packages</strong></li>
+                            <li>Selecione <strong>Novo → Classe Java</strong></li>
+                            <li>No campo <strong>Nome da Classe</strong>, digite: <code>Programa</code></li>
+                            <li>Clique em <strong>Finalizar</strong></li>
+                        </ol>
+                        <p>O NetBeans criará um arquivo vazio para você.</p>
+                    </div>
+                </div>
+
+                <!-- Passo 4: Código -->
+                <div class="step">
+                    <div class="step-title">
+                        <span class="step-number">4</span> Escrever o código do desafio
+                    </div>
+                    <div class="step-content">
+                        <p>O código gerado inicialmente será:</p>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="code-language">Java</span>
+                                <button class="copy-btn" data-code="initial-code">Copiar</button>
+                            </div>
+                            <pre id="initial-code"><code><span class="code-keyword">package</span> desafio.boasvindas;
+
+<span class="code-keyword">public class</span> <span class="code-class">Programa</span> {
+    
+}</code></pre>
+                        </div>
+
+                        <p><strong>Tarefas para completar:</strong></p>
+                        <ul>
+                            <li><strong>Tarefa 1:</strong> Criar o método <code>main</code> dentro da classe <code>Programa</code></li>
+                            <li><strong>Tarefa 2:</strong> Exibir uma mensagem solicitando o nome do usuário</li>
+                            <li><strong>Tarefa 3:</strong> Importar e usar o <code>Scanner</code> para ler o teclado</li>
+                            <li><strong>Tarefa 4:</strong> Ler o nome digitado e armazenar em uma variável</li>
+                            <li><strong>Tarefa 5:</strong> Exibir a mensagem de boas-vindas personalizada</li>
+                            <li><strong>Tarefa 6:</strong> Fechar o Scanner (boa prática)</li>
+                        </ul>
+
+                        <p><strong>Código completo esperado:</strong></p>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="code-language">Java</span>
+                                <button class="copy-btn" data-code="final-code">Copiar</button>
+                            </div>
+                            <pre id="final-code"><code><span class="code-keyword">package</span> desafio.boasvindas;
+
+<span class="code-keyword">import</span> java.util.Scanner;
+
+<span class="code-keyword">public class</span> <span class="code-class">Programa</span> {
+    
+    <span class="code-keyword">public static void</span> <span class="code-method">main</span>(String[] args) {
+        <span class="code-comment">// Tarefa 2: Solicitar o nome</span>
+        System.<span class="code-method">out</span>.<span class="code-method">println</span>(<span class="code-string">"Digite seu nome:"</span>);
+        
+        <span class="code-comment">// Tarefa 3: Criar o Scanner</span>
+        Scanner scanner = <span class="code-keyword">new</span> Scanner(System.in);
+        
+        <span class="code-comment">// Tarefa 4: Ler o nome</span>
+        String nome = scanner.<span class="code-method">nextLine</span>();
+        
+        <span class="code-comment">// Tarefa 5: Exibir boas-vindas</span>
+        System.<span class="code-method">out</span>.<span class="code-method">println</span>(<span class="code-string">"Olá "</span> + nome + <span class="code-string">"! Seja bem-vindo(a) ao desafio!"</span>);
+        
+        <span class="code-comment">// Tarefa 6: Fechar o Scanner</span>
+        scanner.<span class="code-method">close</span>();
+    }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Passo 5 -->
+                <div class="step">
+                    <div class="step-title">
+                        <span class="step-number">5</span> Executar o programa
+                    </div>
+                    <div class="step-content">
+                        <ol>
+                            <li>Clique com o botão direito no projeto <strong>DesafioBoasVindas</strong> na aba Projetos</li>
+                            <li>Selecione <strong>Executar</strong></li>
+                            <li>Ou clique no ícone de play (▶️) na barra superior</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- Passo 6 -->
+                <div class="step">
+                    <div class="step-title">
+                        <span class="step-number">6</span> Verificar o resultado
+                    </div>
+                    <div class="step-content">
+                        <p>No console (parte inferior do NetBeans), você verá:</p>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="code-language">Console</span>
+                            </div>
+                            <pre><code>Digite seu nome:</code></pre>
+                        </div>
+                        <p>Digite seu nome (ex: <code>Ana</code>) e pressione <strong>Enter</strong>.</p>
+                        <p>O programa responderá com:</p>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="code-language">Console</span>
+                            </div>
+                            <pre><code>Olá Ana! Seja bem-vindo(a) ao desafio!</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <hr>
+
+                <!-- Checklist -->
+                <div class="checklist">
+                    <h3>✅ Checklist do Desafio</h3>
+                    <div class="checklist-grid">
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check1">
+                            <label for="check1">Criou o projeto com pacote específico</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check2">
+                            <label for="check2">Criou a classe Programa manualmente</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check3">
+                            <label for="check3">Criou o método main</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check4">
+                            <label for="check4">Usou System.out.println() para solicitar dados</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check5">
+                            <label for="check5">Importou o Scanner</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check6">
+                            <label for="check6">Instanciou o Scanner corretamente</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check7">
+                            <label for="check7">Leu uma String digitada pelo usuário</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check8">
+                            <label for="check8">Exibiu mensagem personalizada usando concatenação (+)</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check9">
+                            <label for="check9">Fechou o Scanner com .close()</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check10">
+                            <label for="check10">Executou o programa sem erros</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dicas -->
+                <div class="tips">
+                    <h4>💡 Dicas para o desafio</h4>
+                    <table class="tips-table">
+                        <tr>
+                            <th>Dica</th>
+                            <th>Explicação</th>
+                        </tr>
+                        <tr>
+                            <td><code>System.out.print()</code></td>
+                            <td>Imprime sem pular linha (diferente do <code>println</code>)</td>
+                        </tr>
+                        <tr>
+                            <td><code>scanner.nextInt()</code></td>
+                            <td>Lê números inteiros</td>
+                        </tr>
+                        <tr>
+                            <td><code>scanner.next()</code></td>
+                            <td>Lê uma única palavra</td>
+                        </tr>
+                        <tr>
+                            <td><code>scanner.nextLine()</code></td>
+                            <td>Lê uma linha inteira (com espaços)</td>
+                        </tr>
+                        <tr>
+                            <td>Concatenação</td>
+                            <td>Usar <code>+</code> para juntar texto e variáveis</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Comparação -->
+                <div class="comparison">
+                    <h3>📊 Comparação com o programa "Olá Mundo!"</h3>
+                    <table class="comparison-table">
+                        <tr>
+                            <th>Característica</th>
+                            <th>Olá Mundo!</th>
+                            <th>Desafio Boas-Vindas</th>
+                        </tr>
+                        <tr>
+                            <td>Exibe mensagem fixa</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                        </tr>
+                        <tr>
+                            <td>Lê entrada do usuário</td>
+                            <td>❌</td>
+                            <td>✅</td>
+                        </tr>
+                        <tr>
+                            <td>Usa variáveis</td>
+                            <td>❌</td>
+                            <td>✅</td>
+                        </tr>
+                        <tr>
+                            <td>Importa biblioteca</td>
+                            <td>❌</td>
+                            <td>✅ (Scanner)</td>
+                        </tr>
+                        <tr>
+                            <td>Personaliza saída</td>
+                            <td>❌</td>
+                            <td>✅</td>
+                        </tr>
+                        <tr>
+                            <td>Nível de dificuldade</td>
+                            <td>⭐</td>
+                            <td>⭐⭐</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <p style="text-align: center; margin-top: 20px; font-size: 16px; color: #2c3e50;">
+                    🚀 <strong>Bom desafio!</strong> Se conseguir completar todos os itens do checklist, você terá aprendido os conceitos fundamentais de entrada e saída de dados em Java!
+                </p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>📝 Desafio NetBeans - Programa de Boas-Vindas | Material didático</p>
+        </div>
+    </div>
+
+    <script>
+        function copyCode(elementId, buttonElement) {
+            const codeElement = document.getElementById(elementId);
+            const codeText = codeElement.innerText;
+            
+            navigator.clipboard.writeText(codeText).then(() => {
+                const originalText = buttonElement.innerText;
+                buttonElement.innerText = 'Copiado! ✓';
+                buttonElement.classList.add('copied');
+                
+                setTimeout(() => {
+                    buttonElement.innerText = originalText;
+                    buttonElement.classList.remove('copied');
+                }, 2000);
+            }).catch(err => {
+                console.error('Erro ao copiar: ', err);
+                buttonElement.innerText = 'Erro!';
+                setTimeout(() => {
+                    buttonElement.innerText = 'Copiar';
+                }, 2000);
+            });
+        }
+
+        document.querySelectorAll('.copy-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const codeId = this.getAttribute('data-code');
+                if (codeId) {
+                    copyCode(codeId, this);
+                }
+            });
+        });
+
+        document.querySelectorAll('.checklist-item input').forEach(checkbox => {
+            const savedState = localStorage.getItem(checkbox.id);
+            if (savedState === 'true') {
+                checkbox.checked = true;
+            }
+            
+            checkbox.addEventListener('change', function() {
+                localStorage.setItem(this.id, this.checked);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Componentes Swing - Guia de Referência NetBeans</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1a2e;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* Cabeçalho */
+        .header {
+            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            color: #ffffff;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #a8d5e8;
+            font-size: 16px;
+        }
+
+        .badge-group {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: #e67e22;
+            color: #ffffff;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        /* Grid de componentes */
+        .components-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        /* Card de cada componente */
+        .component-card {
+            background: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+        }
+
+        .component-card:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Cabeçalho do componente */
+        .component-header {
+            background: #1e3a5f;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .component-icon {
+            width: 48px;
+            height: 48px;
+            background: #2d5a8c;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .component-title {
+            flex: 1;
+        }
+
+        .component-title h3 {
+            color: #ffffff;
+            font-size: 22px;
+            margin-bottom: 4px;
+        }
+
+        .component-package {
+            color: #a8d5e8;
+            font-size: 11px;
+            font-family: monospace;
+        }
+
+        /* Corpo do componente */
+        .component-body {
+            padding: 20px;
+        }
+
+        .component-desc {
+            color: #2c3e50;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        /* Propriedades */
+        .properties {
+            background: #f5f7fa;
+            border-radius: 12px;
+            padding: 12px;
+            margin: 15px 0;
+        }
+
+        .properties h4 {
+            color: #1e3a5f;
+            font-size: 13px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .prop-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .prop-item {
+            background: #e8ecf1;
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-family: monospace;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .prop-name {
+            color: #c7254e;
+            font-weight: bold;
+        }
+
+        .prop-desc {
+            color: #5a6a7a;
+            font-size: 10px;
+        }
+
+        /* Uso indicado */
+        .usage {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .usage h4 {
+            color: #2e7d32;
+            font-size: 13px;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .usage p {
+            color: #1b5e20;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        /* Código exemplo */
+        .code-mini {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 10px;
+            margin-top: 12px;
+        }
+
+        .code-mini pre {
+            color: #d4d4d4;
+            font-size: 11px;
+            font-family: monospace;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+
+        .code-mini .keyword { color: #569cd6; }
+        .code-mini .string { color: #ce9178; }
+        .code-mini .comment { color: #6a9955; }
+
+        /* Tabela de atalhos */
+        .shortcuts-table {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .shortcuts-table h3 {
+            color: #1e3a5f;
+            margin-bottom: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            background: #1e3a5f;
+            color: #ffffff;
+        }
+
+        td {
+            color: #2c3e50;
+        }
+
+        td code {
+            background: #f0f0f0;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            color: #c7254e;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #8899aa;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Cabeçalho -->
+        <div class="header">
+            <h1>🎨 Componentes Swing - NetBeans</h1>
+            <p>Guia completo de componentes, propriedades e boas práticas</p>
+            <div class="badge-group">
+                <span class="badge">📦 Paleta de Componentes</span>
+                <span class="badge">⚙️ Propriedades Essenciais</span>
+                <span class="badge">🎯 Uso Indicado</span>
+            </div>
+        </div>
+
+        <!-- Grid de Componentes -->
+        <div class="components-grid">
+            
+            <!-- JLabel -->
+            <div class="component-card">
+                <div class="component-header">
+                    <div class="component-icon">🏷️</div>
+                    <div class="component-title">
+                        <h3>JLabel</h3>
+                        <div class="component-package">javax.swing.JLabel</div>
+                    </div>
+                </div>
+                <div class="component-body">
+                    <div class="component-desc">
+                        Exibe um texto ou imagem estática. O usuário não pode editar o conteúdo.
+                    </div>
+                    <div class="properties">
+                        <h4>🔧 Principais Propriedades</h4>
+                        <div class="prop-list">
+                            <div class="prop-item"><span class="prop-name">text</span><span class="prop-desc">Texto exibido</span></div>
+                            <div class="prop-item"><span class="prop-name">font</span><span class="prop-desc">Fonte do texto</span></div>
+                            <div class="prop-item"><span class="prop-name">foreground</span><span class="prop-desc">Cor do texto</span></div>
+                            <div class="prop-item"><span class="prop-name">horizontalAlignment</span><span class="prop-desc">Alinhamento horizontal</span></div>
+                            <div class="prop-item"><span class="prop-name">icon</span><span class="prop-desc">Ícone/imagem</span></div>
+                        </div>
+                    </div>
+                    <div class="usage">
+                        <h4>📌 Uso Indicado</h4>
+                        <p>✅ Rótulos de campos (Nome:, Idade:, E-mail:)<br>
+                        ✅ Títulos de seção<br>
+                        ✅ Mensagens informativas<br>
+                        ✅ Ícones descritivos</p>
+                    </div>
+                    <div class="code-mini">
+                        <pre><span class="comment">// Exemplo de criação</span>
+JLabel label = <span class="keyword">new</span> JLabel(<span class="string">"Nome:"</span>);
+label.setFont(<span class="keyword">new</span> Font(<span class="string">"Arial"</span>, Font.BOLD, 14));
+label.setForeground(Color.BLUE);</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- JButton -->
+            <div class="component-card">
+                <div class="component-header">
+                    <div class="component-icon">🔘</div>
+                    <div class="component-title">
+                        <h3>JButton</h3>
+                        <div class="component-package">javax.swing.JButton</div>
+                    </div>
+                </div>
+                <div class="component-body">
+                    <div class="component-desc">
+                        Botão clicável que executa uma ação quando pressionado.
+                    </div>
+                    <div class="properties">
+                        <h4>🔧 Principais Propriedades</h4>
+                        <div class="prop-list">
+                            <div class="prop-item"><span class="prop-name">text</span><span class="prop-desc">Texto do botão</span></div>
+                            <div class="prop-item"><span class="prop-name">enabled</span><span class="prop-desc">Habilitado/Desabilitado</span></div>
+                            <div class="prop-item"><span class="prop-name">icon</span><span class="prop-desc">Ícone do botão</span></div>
+                            <div class="prop-item"><span class="prop-name">toolTipText</span><span class="prop-desc">Dica flutuante</span></div>
+                            <div class="prop-item"><span class="prop-name">mnemonic</span><span class="prop-desc">Atalho por tecla</span></div>
+                        </div>
+                    </div>
+                    <div class="usage">
+                        <h4>📌 Uso Indicado</h4>
+                        <p>✅ Confirmar ações (Salvar, Enviar)<br>
+                        ✅ Cancelar/Voltar<br>
+                        ✅ Executar processos (Calcular, Pesquisar)<br>
+                        ✅ Abrir novas telas</p>
+                    </div>
+                    <div class="code-mini">
+                        <pre><span class="comment">// Exemplo de criação</span>
+JButton btnSalvar = <span class="keyword">new</span> JButton(<span class="string">"Salvar"</span>);
+btnSalvar.setEnabled(<span class="keyword">true</span>);
+btnSalvar.setToolTipText(<span class="string">"Clique para salvar"</span>);
+btnSalvar.addActionListener(e -> salvarDados());</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- JTextField -->
+            <div class="component-card">
+                <div class="component-header">
+                    <div class="component-icon">✏️</div>
+                    <div class="component-title">
+                        <h3>JTextField</h3>
+                        <div class="component-package">javax.swing.JTextField</div>
+                    </div>
+                </div>
+                <div class="component-body">
+                    <div class="component-desc">
+                        Campo de texto de linha única para entrada de dados pelo usuário.
+                    </div>
+                    <div class="properties">
+                        <h4>🔧 Principais Propriedades</h4>
+                        <div class="prop-list">
+                            <div class="prop-item"><span class="prop-name">text</span><span class="prop-desc">Texto atual</span></div>
+                            <div class="prop-item"><span class="prop-name">columns</span><span class="prop-desc">Largura em colunas</span></div>
+                            <div class="prop-item"><span class="prop-name">editable</span><span class="prop-desc">Editável/Leitura</span></div>
+                            <div class="prop-item"><span class="prop-name">horizontalAlignment</span><span class="prop-desc">Alinhamento</span></div>
+                        </div>
+                    </div>
+                    <div class="usage">
+                        <h4>📌 Uso Indicado</h4>
+                        <p>✅ Nomes, endereços, e-mails<br>
+                        ✅ Números simples (idade, quantidade)<br>
+                        ✅ Buscas rápidas<br>
+                        ✅ Dados curtos (até 1 linha)</p>
+                    </div>
+                    <div class="code-mini">
+                        <pre><span class="comment">// Exemplo de criação</span>
+JTextField campoNome = <span class="keyword">new</span> JTextField(20);
+campoNome.setText(<span class="string">""</span>);
+String nome = campoNome.getText();</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- JTextArea -->
+            <div class="component-card">
+                <div class="component-header">
+                    <div class="component-icon">📝</div>
+                    <div class="component-title">
+                        <h3>JTextArea</h3>
+                        <div class="component-package">javax.swing.JTextArea</div>
+                    </div>
+                </div>
+                <div class="component-body">
+                    <div class="component-desc">
+                        Área de texto multilinha para entradas de texto maiores.
+                    </div>
+                    <div class="properties">
+                        <h4>🔧 Principais Propriedades</h4>
+                        <div class="prop-list">
+                            <div class="prop-item"><span class="prop-name">rows</span><span class="prop-desc">Número de linhas</span></div>
+                            <div class="prop-item"><span class="prop-name">columns</span><span class="prop-desc">Largura em colunas</span></div>
+                            <div class="prop-item"><span class="prop-name">lineWrap</span><span class="prop-desc">Quebra automática</span></div>
+                            <div class="prop-item"><span class="prop-name">wrapStyleWord</span><span class="prop-desc">Quebra por palavra</span></div>
+                        </div>
+                    </div>
+                    <div class="usage">
+                        <h4>📌 Uso Indicado</h4>
+                        <p>✅ Descrições longas<br>
+                        ✅ Observações e comentários<br>
+                        ✅ Logs de sistema<br>
+                        ✅ Mensagens de e-mail</p>
+                    </div>
+                    <div class="code-mini">
+                        <pre><span class="comment">// Exemplo de criação</span>
+JTextArea observacao = <span class="keyword">new</span> JTextArea(5, 30);
+observacao.setLineWrap(<span class="keyword">true</span>);
+observacao.setWrapStyleWord(<span class="keyword">true</span>);</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- JCheckBox -->
+            <div class="component-card">
+                <div class="component-header">
+                    <div class="component-icon">✅</div>
+                    <div class="component-title">
+                        <h3>JCheckBox</h3>
+                        <div class="component-package">javax.swing.JCheckBox</div>
+                    </div>
+                </div>
+                <div class="component-body">
+                    <div class="component-desc">
+                        Caixa de seleção que permite marcar/desmarcar uma opção.
+                    </div>
+                    <div class="properties">
+                        <h4>🔧 Principais Propriedades</h4>
+                        <div class="prop-list">
+                            <div class="prop-item"><span class="prop-name">text</span><span class="prop-desc">Texto da opção</span></div>
+                            <div class="prop-item"><span class="prop-name">selected</span><span class="prop-desc">Marcado/Desmarcado</span></div>
+                            <div class="prop-item"><span class="prop-name">enabled</span><span class="prop-desc">Habilitado</span></div>
+                        </div>
+                    </div>
+                    <div class="usage">
+                        <h4>📌 Uso Indicado</h4>
+                        <p>✅ Opções Sim/Não<br>
+                        ✅ Aceitar termos<br>
+                        ✅ Múltiplas seleções independentes<br>
+                        ✅ Preferências do usuário</p>
+                    </div>
+                    <div class="code-mini">
+                        <pre><span class="comment">// Exemplo de criação</span>
+JCheckBox chkAceito = <span class="keyword">new</span> JCheckBox(<span class="string">"Aceito os termos"</span>);
+boolean marcado = chkAceito.isSelected();</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- JRadioButton -->
+            <div class="component-card">
+                <div class="component-header">
+                    <div class="component-icon">🔘</div>
+                    <div class="component-title">
+                        <h3>JRadioButton</h3>
+                        <div class="component-package">javax.swing.JRadioButton</div>
+                    </div>
+                </div>
+                <div class="component-body">
+                    <div class="component-desc">
+                        Botão de opção para seleção única dentro de um grupo.
+                    </div>
+                    <div class="properties">
+                        <h4>🔧 Principais Propriedades</h4>
+                        <div class="prop-list">
+                            <div class="prop-item"><span class="prop-name">text</span><span class="prop-desc">Texto da opção</span></div>
+                            <div class="prop-item"><span class="prop-name">selected</span><span class="prop-desc">Selecionado</span></div>
+                            <div class="prop-item"><span class="prop-name">buttonGroup</span><span class="prop-desc">Grupo associado</span></div>
+                        </div>
+                    </div>
+                    <div class="usage">
+                        <h4>📌 Uso Indicado</h4>
+                        <p>✅ Gênero (Masculino/Feminino)<br>
+                        ✅ Pagamento (Crédito/Débito)<br>
+                        ✅ Nível de prioridade<br>
+                        ✅ Seleção única obrigatória</p>
+                    </div>
+                    <div class="code-mini">
+                        <pre><span class="comment">// Exemplo de criação</span>
+JRadioButton rbMasc = <span class="keyword">new</span> JRadioButton(<span class="string">"Masculino"</span>);
+ButtonGroup grupo = <span class="keyword">new</span> ButtonGroup();
+grupo.add(rbMasc);</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- JComboBox -->
+            <div class="component-card">
+                <div class="component-header">
+                    <div class="component-icon">📋</div>
+                    <div class="component-title">
+                        <h3>JComboBox</h3>
+                        <div class="component-package">javax.swing.JComboBox</div>
+                    </div>
+                </div>
+                <div class="component-body">
+                    <div class="component-desc">
+                        Lista suspensa (dropdown) para selecionar um item.
+                    </div>
+                    <div class="properties">
+                        <h4>🔧 Principais Propriedades</h4>
+                        <div class="prop-list">
+                            <div class="prop-item"><span class="prop-name">model</span><span class="prop-desc">Dados da lista</span></div>
+                            <div class="prop-item"><span class="prop-name">selectedIndex</span><span class="prop-desc">Índice selecionado</span></div>
+                            <div class="prop-item"><span class="prop-name">editable</span><span class="prop-desc">Permite digitação</span></div>
+                        </div>
+                    </div>
+                    <div class="usage">
+                        <h4>📌 Uso Indicado</h4>
+                        <p>✅ Estados/Países<br>
+                        ✅ Listas extensas<br>
+                        ✅ Categorias pré-definidas<br>
+                        ✅ Economiza espaço na tela</p>
+                    </div>
+                    <div class="code-mini">
+                        <pre><span class="comment">// Exemplo de criação</span>
+String[] itens = {<span class="string">"Opção 1"</span>, <span class="string">"Opção 2"</span>};
+JComboBox<String> combo = <span class="keyword">new</span> JComboBox<>(itens);
+String selecionado = (String) combo.getSelectedItem();</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- JList -->
+            <div class="component-card">
+                <div class="component-header">
+                    <div class="component-icon">📜</div>
+                    <div class="component-title">
+                        <h3>JList</h3>
+                        <div class="component-package">javax.swing.JList</div>
+                    </div>
+                </div>
+                <div class="component-body">
+                    <div class="component-desc">
+                        Lista de itens onde múltiplos podem ser selecionados.
+                    </div>
+                    <div class="properties">
+                        <h4>🔧 Principais Propriedades</h4>
+                        <div class="prop-list">
+                            <div class="prop-item"><span class="prop-name">listData</span><span class="prop-desc">Dados da lista</span></div>
+                            <div class="prop-item"><span class="prop-name">selectionMode</span><span class="prop-desc">Modo de seleção</span></div>
+                            <div class="prop-item"><span class="prop-name">visibleRowCount</span><span class="prop-desc">Linhas visíveis</span></div>
+                        </div>
+                    </div>
+                    <div class="usage">
+                        <h4>📌 Uso Indicado</h4>
+                        <p>✅ Seleção múltipla (interesses)<br>
+                        ✅ Lista de arquivos<br>
+                        ✅ Itens com visualização constante<br>
+                        ✅ Quando o dropdown não é suficiente</p>
+                    </div>
+                    <div class="code-mini">
+                        <pre><span class="comment">// Exemplo de criação</span>
+String[] dados = {<span class="string">"Item A"</span>, <span class="string">"Item B"</span>};
+JList<String> lista = <span class="keyword">new</span> JList<>(dados);
+lista.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- JPanel -->
+            <div class="component-card">
+                <div class="component-header">
+                    <div class="component-icon">📐</div>
+                    <div class="component-title">
+                        <h3>JPanel</h3>
+                        <div class="component-package">javax.swing.JPanel</div>
+                    </div>
+                </div>
+                <div class="component-body">
+                    <div class="component-desc">
+                        Container genérico para agrupar e organizar componentes.
+                    </div>
+                    <div class="properties">
+                        <h4>🔧 Principais Propriedades</h4>
+                        <div class="prop-list">
+                            <div class="prop-item"><span class="prop-name">border</span><span class="prop-desc">Borda do painel</span></div>
+                            <div class="prop-item"><span class="prop-name">background</span><span class="prop-desc">Cor de fundo</span></div>
+                            <div class="prop-item"><span class="prop-name">layout</span><span class="prop-desc">Organização interna</span></div>
+                        </div>
+                    </div>
+                    <div class="usage">
+                        <h4>📌 Uso Indicado</h4>
+                        <p>✅ Agrupar campos relacionados<br>
+                        ✅ Separar seções da tela<br>
+                        ✅ Organizar com diferentes layouts<br>
+                        ✅ Criar abas (com JTabbedPane)</p>
+                    </div>
+                    <div class="code-mini">
+                        <pre><span class="comment">// Exemplo de criação</span>
+JPanel painel = <span class="keyword">new</span> JPanel();
+painel.setLayout(<span class="keyword">new</span> FlowLayout());
+painel.setBorder(BorderFactory.createTitledBorder(<span class="string">"Dados Pessoais"</span>));</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- JPasswordField -->
+            <div class="component-card">
+                <div class="component-header">
+                    <div class="component-icon">🔒</div>
+                    <div class="component-title">
+                        <h3>JPasswordField</h3>
+                        <div class="component-package">javax.swing.JPasswordField</div>
+                    </div>
+                </div>
+                <div class="component-body">
+                    <div class="component-desc">
+                        Campo de texto especial para senhas (exibe ● em vez dos caracteres).
+                    </div>
+                    <div class="properties">
+                        <h4>🔧 Principais Propriedades</h4>
+                        <div class="prop-list">
+                            <div class="prop-item"><span class="prop-name">echoChar</span><span class="prop-desc">Caractere exibido</span></div>
+                            <div class="prop-item"><span class="prop-name">password</span><span class="prop-desc">Senha em array</span></div>
+                        </div>
+                    </div>
+                    <div class="usage">
+                        <h4>📌 Uso Indicado</h4>
+                        <p>✅ Login de usuário<br>
+                                        ✅ Confirmação de senha<br>
+                        ✅ Campos de segurança</p>
+                    </div>
+                    <div class="code-mini">
+                        <pre><span class="comment">// Exemplo de criação</span>
+JPasswordField senha = <span class="keyword">new</span> JPasswordField(15);
+char[] pass = senha.getPassword();
+String senhaStr = <span class="keyword">new</span> String(pass);</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- JScrollPane -->
+            <div class="component-card">
+                <div class="component-header">
+                    <div class="component-icon">📜</div>
+                    <div class="component-title">
+                        <h3>JScrollPane</h3>
+                        <div class="component-package">javax.swing.JScrollPane</div>
+                    </div>
+                </div>
+                <div class="component-body">
+                    <div class="component-desc">
+                        Adiciona barras de rolagem a outros componentes.
+                    </div>
+                    <div class="properties">
+                        <h4>🔧 Principais Propriedades</h4>
+                        <div class="prop-list">
+                            <div class="prop-item"><span class="prop-name">horizontalScrollBarPolicy</span><span class="prop-desc">Rolagem horizontal</span></div>
+                            <div class="prop-item"><span class="prop-name">verticalScrollBarPolicy</span><span class="prop-desc">Rolagem vertical</span></div>
+                        </div>
+                    </div>
+                    <div class="usage">
+                        <h4>📌 Uso Indicado</h4>
+                        <p>✅ Áreas de texto grandes (JTextArea)<br>
+                        ✅ Listas longas (JList)<br>
+                        ✅ Tabelas (JTable)<br>
+                        ✅ Conteúdo que excede o espaço</p>
+                    </div>
+                    <div class="code-mini">
+                        <pre><span class="comment">// Exemplo de criação</span>
+JTextArea area = <span class="keyword">new</span> JTextArea(10, 30);
+JScrollPane scroll = <span class="keyword">new</span> JScrollPane(area);
+scroll.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabela de Propriedades Comuns -->
+        <div class="shortcuts-table">
+            <h3>📋 Propriedades Comuns a Todos os Componentes</h3>
+            <table>
+                <thead>
+                    <tr><th>Propriedade</th><th>Descrição</th><th>Exemplo de Valor</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>background</code></td><td>Cor de fundo do componente</td><td><code>Color.WHITE, Color.RED</code></td></tr>
+                    <tr><td><code>foreground</code></td><td>Cor do texto</td><td><code>Color.BLACK, Color.BLUE</code></td></tr>
+                    <tr><td><code>font</code></td><td>Fonte do texto</td><td><code>new Font("Arial", Font.BOLD, 14)</code></td></tr>
+                    <tr><td><code>enabled</code></td><td>Componente habilitado/desabilitado</td><td><code>true, false</code></td></tr>
+                    <tr><td><code>visible</code></td><td>Componente visível/invisível</td><td><code>true, false</code></td></tr>
+                    <tr><td><code>toolTipText</code></td><td>Texto de ajuda flutuante</td><td><code>"Clique aqui para salvar"</code></td></tr>
+                    <tr><td><code>preferredSize</code></td><td>Tamanho preferido</td><td><code>new Dimension(100, 30)</code></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Tabela de Eventos -->
+        <div class="shortcuts-table" style="margin-top: 20px;">
+            <h3>⚡ Principais Eventos e Listeners</h3>
+            <table>
+                <thead>
+                    <tr><th>Componente</th><th>Evento</th><th>Listener</th><th>Método</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>JButton</td><td>Clique</td><td>ActionListener</td><td><code>actionPerformed</code></td></tr>
+                    <tr><td>JTextField</td><td>Enter pressionado</td><td>ActionListener</td><td><code>actionPerformed</code></td></tr>
+                    <tr><td>JCheckBox/JRadioButton</td><td>Alteração de estado</td><td>ItemListener</td><td><code>itemStateChanged</code></td></tr>
+                    <tr><td>JComboBox</td><td>Seleção alterada</td><td>ActionListener</td><td><code>actionPerformed</code></td></tr>
+                    <tr><td>JList</td><td>Seleção alterada</td><td>ListSelectionListener</td><td><code>valueChanged</code></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <footer>
+            <p>📚 Material de referência - Componentes Swing NetBeans | Guia para iniciantes</p>
+        </footer>
+    </div>
+</body>
+</html>

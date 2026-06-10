@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade: Interface GUI no Java - Olá Mundo Swing</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0d2b1a;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* Card principal - fundo claro, texto escuro */
+        .card {
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        /* Cabeçalho - fundo escuro, texto claro */
+        .card-header {
+            background: #1a3a5c;
+            color: #ffffff;
+            padding: 25px 30px;
+        }
+
+        .card-header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+            color: #ffffff;
+        }
+
+        .card-header p {
+            color: #d4e6f1;
+            font-size: 16px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #e67e22;
+            color: #ffffff;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        /* Corpo do card - fundo claro, texto escuro */
+        .card-body {
+            padding: 30px;
+            background: #ffffff;
+        }
+
+        .card-body p {
+            color: #2c3e50;
+        }
+
+        /* Estilo dos passos - fundo claro, texto escuro */
+        .step {
+            margin-bottom: 30px;
+            border-left: 4px solid #1a3a5c;
+            padding-left: 20px;
+        }
+
+        .step-number {
+            display: inline-block;
+            background: #1a3a5c;
+            color: #ffffff;
+            width: 30px;
+            height: 30px;
+            text-align: center;
+            line-height: 30px;
+            border-radius: 50%;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .step-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #1a2a3a;
+        }
+
+        .step-content {
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+
+        .step-content ul, .step-content ol {
+            margin-left: 25px;
+            margin-top: 10px;
+        }
+
+        .step-content li {
+            margin: 8px 0;
+            color: #2c3e50;
+        }
+
+        .step-content p {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .step-content code {
+            background: #f0f0f0;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            color: #c7254e;
+            font-size: 13px;
+        }
+
+        /* Bloco de código - fundo escuro, texto claro */
+        .code-block {
+            background: #1e1e1e;
+            border-radius: 12px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .code-header {
+            background: #2d2d2d;
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #444;
+        }
+
+        .code-language {
+            color: #e0e0e0;
+            font-size: 12px;
+            font-family: monospace;
+        }
+
+        .copy-btn {
+            background: #007acc;
+            color: #ffffff;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: #005a99;
+        }
+
+        .copy-btn.copied {
+            background: #27ae60;
+        }
+
+        pre {
+            margin: 0;
+            padding: 20px;
+            overflow-x: auto;
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            background: #1e1e1e;
+        }
+
+        code {
+            color: #d4d4d4;
+            font-family: 'Fira Code', 'Consolas', monospace;
+        }
+
+        .code-keyword { color: #569cd6; }
+        .code-string { color: #ce9178; }
+        .code-comment { color: #6a9955; }
+        .code-class { color: #4ec9b0; }
+        .code-method { color: #dcdcaa; }
+
+        /* Info-box - fundo claro, texto escuro */
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #1565c0;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .info-box h4 {
+            color: #0d3c6e;
+            margin-bottom: 8px;
+        }
+
+        .info-box p {
+            color: #2c3e50;
+        }
+
+        .info-box code {
+            background: #bbdef5;
+            padding: 2px 5px;
+            border-radius: 3px;
+            color: #0d3c6e;
+        }
+
+        /* Tip-box - fundo claro, texto escuro */
+        .tip-box {
+            background: #fff8e1;
+            border-left: 4px solid #f57c00;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .tip-box h4 {
+            color: #e65100;
+            margin-bottom: 8px;
+        }
+
+        .tip-box p, .tip-box ul, .tip-box li {
+            color: #3e2723;
+        }
+
+        /* Tabela de componentes - cabeçalho escuro/texto claro, corpo claro/texto escuro */
+        .components-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .components-table th {
+            background: #1a3a5c;
+            color: #ffffff;
+            padding: 10px 12px;
+            text-align: left;
+            border: 1px solid #2a5a8c;
+        }
+
+        .components-table td {
+            background: #ffffff;
+            color: #2c3e50;
+            padding: 10px 12px;
+            text-align: left;
+            border: 1px solid #d0d0d0;
+        }
+
+        .components-table code {
+            background: #f0f0f0;
+            padding: 2px 5px;
+            border-radius: 3px;
+            color: #c7254e;
+        }
+
+        /* Checklist - fundo claro, texto escuro */
+        .checklist {
+            background: #eaf4e8;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 25px 0;
+            border: 1px solid #c8e6c9;
+        }
+
+        .checklist h3 {
+            color: #1a5c2e;
+            margin-bottom: 15px;
+        }
+
+        .checklist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 10px;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .checklist-item input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #2e7d32;
+        }
+
+        .checklist-item label {
+            cursor: pointer;
+            color: #1a3a2a;
+        }
+
+        hr {
+            margin: 25px 0;
+            border: none;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        /* Footer - fundo transparente, texto claro */
+        footer {
+            text-align: center;
+            color: #a8d5a8;
+            font-size: 14px;
+            margin-top: 30px;
+        }
+
+        /* Preview da janela - fundo escuro, texto claro (simulando IDE) */
+        .preview-image {
+            background: #2d2d2d;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .preview-image p {
+            color: #d4d4d4;
+            font-family: monospace;
+            margin-bottom: 15px;
+        }
+
+        /* Simulação da janela - fundo claro, texto escuro */
+        .window-preview {
+            background: #ececec;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            border: 2px solid #c0c0c0;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        .window-preview .title-bar {
+            background: #1a3a5c;
+            color: #ffffff;
+            padding: 8px;
+            margin: -30px -30px 20px -30px;
+            border-radius: 10px 10px 0 0;
+            font-size: 14px;
+        }
+
+        .window-preview .label-demo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1a3a5c;
+            padding: 20px;
+        }
+
+        /* Estrutura do projeto - fundo escuro, texto claro */
+        .info-box pre {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: monospace;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <h1>🪟 Interface GUI no Java!</h1>
+                <p>Criando sua primeira janela com Swing no NetBeans</p>
+                <span class="badge">🎯 Nível: Iniciante | ⭐⭐</span>
+            </div>
+            <div class="card-body">
+                <p style="margin-bottom: 20px; font-size: 16px;">
+                    <strong>Objetivo da atividade:</strong> Criar um programa Java com 
+                    <strong>interface gráfica (GUI)</strong> usando Swing no NetBeans, 
+                    exibindo a mensagem "Olá Mundo!" em uma janela.
+                </p>
+
+                <!-- Preview da janela -->
+                <div class="preview-image">
+                    <p>🎨 Resultado esperado ao final do tutorial:</p>
+                    <div class="window-preview">
+                        <div class="title-bar">OlaMundoTela</div>
+                        <div class="label-demo">Olá Mundo!</div>
+                    </div>
+                </div>
+
+                <!-- Passo 1 -->
+                <div class="step">
+                    <div class="step-title">
+                        <span class="step-number">1</span> Criar um Novo Projeto Java
+                    </div>
+                    <div class="step-content">
+                        <ol>
+                            <li>Abra o NetBeans</li>
+                            <li>Vá em <strong>Arquivo → Novo Projeto</strong></li>
+                            <li>Escolha <strong>Java com Ant → Aplicação Java</strong> e clique em <strong>Próximo</strong></li>
+                            <li>No campo <strong>Nome do Projeto</strong>, digite: <code>OlaMundoSwing</code></li>
+                            <li><strong>Desmarque</strong> a opção <strong>Criar Classe Principal</strong> e clique em <strong>Finalizar</strong></li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- Passo 2 -->
+                <div class="step">
+                    <div class="step-title">
+                        <span class="step-number">2</span> Criar uma Tela Gráfica (JFrame)
+                    </div>
+                    <div class="step-content">
+                        <ol>
+                            <li>No painel <strong>Projetos</strong>, clique com o botão direito na pasta <strong>Source Packages</strong></li>
+                            <li>Vá em <strong>Novo → JFrame Form</strong></li>
+                            <li>No campo <strong>Nome da Classe</strong>, digite: <code>OlaMundoTela</code></li>
+                            <li>Clique em <strong>Finalizar</strong></li>
+                        </ol>
+                        <p>✅ Isso criará uma classe com uma interface gráfica básica.</p>
+                        <div class="info-box">
+                            <h4>📌 O que é JFrame?</h4>
+                            <p><strong>JFrame</strong> é a classe principal para criar janelas em Java Swing. Ela representa uma janela com título, borda e menu (opcional). Toda aplicação gráfica Swing precisa de pelo menos um JFrame.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Passo 3 -->
+                <div class="step">
+                    <div class="step-title">
+                        <span class="step-number">3</span> Adicionar um Texto "Olá Mundo!"
+                    </div>
+                    <div class="step-content">
+                        <p>Agora, vamos adicionar um texto na tela:</p>
+                        <ol>
+                            <li>Com a tela do JFrame aberta no <strong>editor visual</strong> (se não estiver, dê um duplo clique em <code>OlaMundoTela.java</code> no painel de Projetos)</li>
+                            <li>No lado direito, clique na aba <strong>Paleta</strong></li>
+                            <li>Arraste um <strong>JLabel</strong> para o centro da tela</li>
+                            <li>Dê um <strong>duplo clique</strong> no JLabel, digite <strong>Olá Mundo!</strong> e pressione <strong>Enter</strong></li>
+                        </ol>
+                        <div class="tip-box">
+                            <h4>💡 Dica:</h4>
+                            <p>Se o JLabel não ficou centralizado, você pode arrastá-lo com o mouse ou ajustar as propriedades na aba <strong>Propriedades</strong> (posição X e Y).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Componentes Swing tabela -->
+                <div class="info-box">
+                    <h4>📚 Componentes Swing básicos:</h4>
+                    <table class="components-table">
+                        <tr><th>Componente</th><th>Descrição</th></tr>
+                        <tr><td><code>JLabel</code></td><td>Texto estático (rótulo)</td></tr>
+                        <tr><td><code>JButton</code></td><td>Botão clicável</td></tr>
+                        <tr><td><code>JTextField</code></td><td>Campo de entrada de texto</td></tr>
+                        <tr><td><code>JTextArea</code></td><td>Área de texto multilinha</td></tr>
+                    </table>
+                </div>
+
+                <!-- Passo 4 -->
+                <div class="step">
+                    <div class="step-title">
+                        <span class="step-number">4</span> Tornar a Tela Visível
+                    </div>
+                    <div class="step-content">
+                        <p>Agora, precisamos garantir que a tela seja exibida quando o programa for executado:</p>
+                        <ol>
+                            <li>No painel <strong>Projetos</strong>, clique com o botão direito na pasta <strong>Source Packages</strong></li>
+                            <li>Vá em <strong>Novo → Classe Java</strong></li>
+                            <li>No campo <strong>Nome da Classe</strong>, digite: <code>Principal</code> e clique em <strong>Finalizar</strong></li>
+                            <li>No arquivo <code>Principal.java</code>, substitua o código pelo seguinte:</li>
+                        </ol>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="code-language">Principal.java</span>
+                                <button class="copy-btn" data-code="codigo-principal">Copiar</button>
+                            </div>
+                            <pre id="codigo-principal"><code><span class="code-keyword">public class</span> <span class="code-class">Principal</span> {
+    <span class="code-keyword">public static void</span> <span class="code-method">main</span>(String[] args) {
+        <span class="code-comment">// Criando a tela e tornando-a visível</span>
+        <span class="code-class">OlaMundoTela</span> tela = <span class="code-keyword">new</span> <span class="code-class">OlaMundoTela</span>();
+        tela.<span class="code-method">setVisible</span>(<span class="code-keyword">true</span>);
+    }
+}</code></pre>
+                        </div>
+
+                        <div class="tip-box">
+                            <h4>💡 Explicação do código:</h4>
+                            <p>• <code>new OlaMundoTela()</code> - Cria um novo objeto da nossa janela<br>
+                            • <code>setVisible(true)</code> - Torna a janela visível na tela<br>
+                            • O método <code>main</code> é o ponto de entrada do programa</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Passo 5 -->
+                <div class="step">
+                    <div class="step-title">
+                        <span class="step-number">5</span> Executar o Programa
+                    </div>
+                    <div class="step-content">
+                        <p>Agora, vamos rodar o programa:</p>
+                        <ol>
+                            <li>No painel <strong>Projetos</strong>, clique com o botão direito no projeto <code>OlaMundoSwing</code></li>
+                            <li>Vá em <strong>Propriedades</strong></li>
+                            <li>No menu à esquerda, clique em <strong>Executar</strong></li>
+                            <li>No campo <strong>Classe Principal</strong>, digite <code>Principal</code> e clique em <strong>OK</strong></li>
+                            <li>Agora, clique com o botão direito no projeto novamente e selecione <strong>Executar</strong></li>
+                        </ol>
+                        <p>Pronto! 🎉 A tela com "Olá Mundo!" deve aparecer!</p>
+                    </div>
+                </div>
+
+                <hr>
+
+                <!-- Checklist -->
+                <div class="checklist">
+                    <h3>✅ Checklist da Atividade</h3>
+                    <div class="checklist-grid">
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check1">
+                            <label for="check1">Criou o projeto OlaMundoSwing</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check2">
+                            <label for="check2">Desmarcou "Criar Classe Principal"</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check3">
+                            <label for="check3">Criou o JFrame Form (OlaMundoTela)</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check4">
+                            <label for="check4">Adicionou um JLabel com "Olá Mundo!"</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check5">
+                            <label for="check5">Criou a classe Principal</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check6">
+                            <label for="check6">Criou o objeto OlaMundoTela no main</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check7">
+                            <label for="check7">Usou setVisible(true)</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check8">
+                            <label for="check8">Configurou a classe Principal como execução</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check9">
+                            <label for="check9">Executou o programa sem erros</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check10">
+                            <label for="check10">A janela "Olá Mundo!" apareceu corretamente</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resumo dos Arquivos -->
+                <div class="info-box">
+                    <h4>📁 Estrutura final do projeto:</h4>
+                    <pre style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; overflow-x: auto;">
+OlaMundoSwing/
+├── Source Packages/
+│   └── (default package)/
+│       ├── OlaMundoTela.java      ← Interface gráfica (JFrame)
+│       ├── OlaMundoTela.form      ← Arquivo de design visual
+│       └── Principal.java          ← Classe principal com main()
+└── Bibliotecas/                    ← Bibliotecas do Java (Swing, AWT, etc.)
+                    </pre>
+                </div>
+
+                <!-- Dicas Finais -->
+                <div class="tip-box">
+                    <h4>🔧 Dicas Finais:</h4>
+                    <ul>
+                        <li>O NetBeans oferece <strong>editor visual</strong> (arrastar e soltar) para criar interfaces Swing</li>
+                        <li>O arquivo <code>.form</code> guarda as posições dos componentes - NÃO edite manualmente</li>
+                        <li>Para alternar entre <strong>Design</strong> e <strong>Código</strong>, use as abas na parte superior do editor</li>
+                        <li><strong>Atalho útil:</strong> <code>Ctrl + Shift + F</code> para formatar o código</li>
+                    </ul>
+                </div>
+
+                <p style="text-align: center; margin-top: 20px; font-size: 16px;">
+                    🚀 <strong>Parabéns!</strong> Você criou sua primeira aplicação com interface gráfica em Java!
+                </p>
+            </div>
+        </div>
+
+        <footer>
+            <p>📝 Atividade: Interface GUI no Java - Olá Mundo Swing | Material didático</p>
+        </footer>
+    </div>
+
+    <script>
+        // Função de copiar código
+        function copyCode(elementId, buttonElement) {
+            const codeElement = document.getElementById(elementId);
+            const codeText = codeElement.innerText;
+            
+            navigator.clipboard.writeText(codeText).then(() => {
+                const originalText = buttonElement.innerText;
+                buttonElement.innerText = 'Copiado! ✓';
+                buttonElement.classList.add('copied');
+                
+                setTimeout(() => {
+                    buttonElement.innerText = originalText;
+                    buttonElement.classList.remove('copied');
+                }, 2000);
+            }).catch(err => {
+                console.error('Erro ao copiar: ', err);
+                buttonElement.innerText = 'Erro!';
+                setTimeout(() => {
+                    buttonElement.innerText = 'Copiar';
+                }, 2000);
+            });
+        }
+
+        // Adicionar eventos aos botões de copiar
+        document.querySelectorAll('.copy-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const codeId = this.getAttribute('data-code');
+                if (codeId) {
+                    copyCode(codeId, this);
+                }
+            });
+        });
+
+        // Salvar estado dos checkboxes no localStorage
+        document.querySelectorAll('.checklist-item input').forEach(checkbox => {
+            const savedState = localStorage.getItem(checkbox.id);
+            if (savedState === 'true') {
+                checkbox.checked = true;
+            }
+            
+            checkbox.addEventListener('change', function() {
+                localStorage.setItem(this.id, this.checked);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sumário - Introdução e História do Java</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a472a 0%, #0e2a1a 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Card principal */
+        .card {
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .card-header {
+            background: #1a3a5c;
+            color: #ffffff;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .card-header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .card-header p {
+            color: #d4e6f1;
+            font-size: 16px;
+        }
+
+        .icon-java {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .card-body {
+            padding: 30px;
+        }
+
+        /* Seções */
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            background: #e8f0fe;
+            padding: 12px 20px;
+            border-radius: 10px;
+            color: #1a3a5c;
+            font-size: 18px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title span {
+            font-size: 22px;
+        }
+
+        /* Lista de links */
+        .links-list {
+            list-style: none;
+            padding-left: 15px;
+        }
+
+        .links-list li {
+            margin-bottom: 12px;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+
+        .links-list a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #2c3e50;
+            font-size: 16px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            transition: all 0.2s;
+        }
+
+        .links-list a:hover {
+            background: #e8f0fe;
+            transform: translateX(5px);
+        }
+
+        .link-icon {
+            font-size: 24px;
+            width: 36px;
+            text-align: center;
+        }
+
+        .link-text {
+            flex: 1;
+        }
+
+        .link-badge {
+            font-size: 12px;
+            background: #e0e0e0;
+            padding: 3px 8px;
+            border-radius: 20px;
+            color: #555;
+        }
+
+        /* Badge de tipo */
+        .badge-tema { background: #1a3a5c; color: white; }
+        .badge-pdf { background: #c62828; color: white; }
+        .badge-html { background: #2e7d32; color: white; }
+        .badge-form { background: #e67e22; color: white; }
+        .badge-github { background: #333; color: white; }
+        .badge-gdb { background: #1565c0; color: white; }
+
+        /* Cards de formulários */
+        .forms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .form-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 15px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.2s;
+            border: 1px solid #e0e0e0;
+        }
+
+        .form-card:hover {
+            background: #e8f0fe;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .form-icon {
+            font-size: 32px;
+        }
+
+        .form-info h4 {
+            color: #1a3a5c;
+            margin-bottom: 5px;
+        }
+
+        .form-info p {
+            color: #6c757d;
+            font-size: 12px;
+        }
+
+        /* Instrução Github */
+        .github-box {
+            background: #f0f4f0;
+            border-left: 4px solid #2e7d32;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .github-box h4 {
+            color: #1a5c2e;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .github-box p {
+            color: #2c3e50;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .github-box code {
+            background: #e0e0e0;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+
+        hr {
+            margin: 20px 0;
+            border: none;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            padding: 20px;
+            color: #a8d5a8;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <div class="icon-java">☕</div>
+                <h1>INTRODUÇÃO E HISTÓRIA DO JAVA</h1>
+                <p>Material didático - Aulas e atividades práticas</p>
+            </div>
+            <div class="card-body">
+                
+                <!-- CONTEÚDO TEÓRICO -->
+                <div class="section">
+                    <div class="section-title">
+                        <span>📚</span> Conteúdo Teórico
+                    </div>
+                    <ul class="links-list">
+                        <li>
+                            <a href="t1.html" target="_blank">
+                                <span class="link-icon">📖</span>
+                                <span class="link-text">Tema 1 - Introdução e História do Java</span>
+                                <span class="link-badge badge-tema">HTML</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- APLICATIVOS / EXEMPLOS -->
+                <div class="section">
+                    <div class="section-title">
+                        <span>💻</span> Aplicativos / Exemplos Práticos
+                    </div>
+                    <ul class="links-list">
+                        <li>
+                            <a href="1-Primeiro_app.pdf" target="_blank">
+                                <span class="link-icon">📄</span>
+                                <span class="link-text">Primeiro app - Hello World em Java</span>
+                                <span class="link-badge badge-pdf">PDF</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="2-Interface GUI no JAVA.pdf" target="_blank">
+                                <span class="link-icon">🪟</span>
+                                <span class="link-text">Segundo app - Interface GUI no Java (Swing)</span>
+                                <span class="link-badge badge-pdf">PDF</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="3-Vamos criar um Spring Boot.pdf" target="_blank">
+                                <span class="link-icon">🍃</span>
+                                <span class="link-text">Terceiro app - Vamos criar um Spring Boot</span>
+                                <span class="link-badge badge-pdf">PDF</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- ATIVIDADES -->
+                <div class="section">
+                    <div class="section-title">
+                        <span>✍️</span> Atividades
+                    </div>
+                    <ul class="links-list">
+                        <li>
+                            <a href="Atividade_1.html" target="_blank">
+                                <span class="link-icon">📝</span>
+                                <span class="link-text">Atividade 1 - Programa Olá Mundo!</span>
+                                <span class="link-badge badge-html">HTML</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="Atividade_2.html" target="_blank">
+                                <span class="link-icon">📝</span>
+                                <span class="link-text">Atividade 2 - Programa de Boas-Vindas</span>
+                                <span class="link-badge badge-html">HTML</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- COMPONENTES SWING -->
+                <div class="section">
+                    <div class="section-title">
+                        <span>🎨</span> Material de Apoio
+                    </div>
+                    <ul class="links-list">
+                        <li>
+                            <a href="componentes.html" target="_blank">
+                                <span class="link-icon">🔘</span>
+                                <span class="link-text">Componentes Swing NetBeans - Guia de Referência</span>
+                                <span class="link-badge badge-html">HTML</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- FORMULÁRIOS -->
+                <div class="section">
+                    <div class="section-title">
+                        <span>📋</span> Formulários e Relatórios
+                    </div>
+                    <div class="forms-grid">
+                        <a href="https://forms.gle/zbUB57A4FteUDsKSA" target="_blank" class="form-card">
+                            <div class="form-icon">📊</div>
+                            <div class="form-info">
+                                <h4>Relatório da Aula</h4>
+                                <p>Registrar atividades e aprendizados</p>
+                            </div>
+                        </a>
+                        <a href="https://forms.gle/ZpZPEBgpgNSHo3GD8" target="_blank" class="form-card">
+                            <div class="form-icon">⭐</div>
+                            <div class="form-info">
+                                <h4>Pesquisa de Satisfação (APS)</h4>
+                                <p>Avaliação da disciplina anterior</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- INSTRUÇÕES GITHUB -->
+                <div class="github-box">
+                    <h4>📤 <span>Instrução para envio das atividades</span></h4>
+                    <p>
+                        Enviar as <strong>Atividades 1 e 2</strong> (print das telas) para o repositório 
+                        <strong><code>Java-1</code></strong> no GitHub.
+                    </p>
+                    <p style="margin-top: 10px;">
+                        ✅ Adicionar o link do repositório ao <strong>Relatório da Aula</strong> (formulário acima).
+                    </p>
+                </div>
+
+                <hr>
+
+                <!-- FERRAMENTAS ONLINE -->
+                <div class="section">
+                    <div class="section-title">
+                        <span>🛠️</span> Ferramentas Online
+                    </div>
+                    <div class="forms-grid">
+                        <a href="https://www.onlinegdb.com/#" target="_blank" class="form-card">
+                            <div class="form-icon">▶️</div>
+                            <div class="form-info">
+                                <h4>Online GDB</h4>
+                                <p>Compilador e debugger online (Java, C++, Python, etc)</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- LINHA DO TEMPO / INFORMAÇÕES ADICIONAIS -->
+                <div style="background: #f5f5f5; border-radius: 12px; padding: 20px; margin-top: 20px;">
+                    <h3 style="color: #1a3a5c; margin-bottom: 15px; display: flex; align-items: center; gap: 8px;">
+                        <span>📌</span> Informações Importantes
+                    </h3>
+                    <ul style="margin-left: 25px; color: #2c3e50; line-height: 1.6;">
+                        <li>Todos os links abrem em <strong>nova aba</strong> (basta clicar)</li>
+                        <li>Os arquivos PDF e HTML devem estar na <strong>mesma pasta</strong> que este arquivo <code>sumario.html</code></li>
+                        <li>Para o relatório, não se esqueça de incluir o <strong>link do repositório GitHub</strong></li>
+                        <li>As atividades podem ser feitas no <strong>Online GDB</strong> ou no <strong>NetBeans</strong></li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <footer>
+            📚 Java - Introdução e História | Material didático para aulas práticas
+        </footer>
+    </div>
+</body>
+</html>
